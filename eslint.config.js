@@ -6,4 +6,5 @@ export default [
   js.configs.recommended,
   sonarjs.configs.recommended,
   { languageOptions: { globals: globals.nodeBuiltin } },
+  { files: ['src/web/*.js'], languageOptions: { globals: globals.browser } },
 ];

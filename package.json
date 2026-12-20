@@ -11,8 +11,18 @@
     "test": "node --test test/*.test.js",
     "lint": "eslint src test eslint.config.js --max-warnings=0",
     "coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-lines=80 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info test/*.test.js",
-    "check": "npm run lint && npm run coverage",
-    "sonar": "npm run check && sonar-scanner-npm"
+    "check": "npm run lint && npm run coverage && npm run browser",
+    "sonar": "npm run check && sonar-scanner-npm",
+    "apex": "node src/apex-cli.js",
+    "dashboard": "node src/dashboard.js",
+    "shift": "node src/shift.js",
+    "evidence": "node src/export-shift.js",
+    "studio": "node src/serve.js",
+    "demo": "node src/serve.js --demo",
+    "browser": "node test/browser.mjs",
+    "proof": "node src/proof.js",
+    "review": "node src/review.js",
+    "quality": "node src/check-quality.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.7.0",
@@ -29,6 +39,11 @@
     "@sonar/scan": "5.1.0",
     "eslint": "10.17.0",
     "eslint-plugin-sonarjs": "4.2.3",
-    "globals": "17.15.0"
+    "globals": "17.15.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "playwright": "^1.65.1",
+    "v8-to-istanbul": "^9.3.0"
   }
 }

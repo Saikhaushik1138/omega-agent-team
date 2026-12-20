@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ApexRelRec · Operations</title>
+  <link rel="stylesheet" href="/console.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5L10 3l4 18 3-9h5"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.1M7 16.5h.1"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1c0-3 2-5 5-5h4c3 0 5 2 5 5v1M16 5a3 3 0 0 1 0 6M18 14c2 0 4 2 4 5v1"/></symbol>
+  <symbol id="fail" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.1M10 4a2.3 2.3 0 0 1 4 0l8 14q1 3-2 3H4q-3 0-2-3z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10ZM18 2v6m-3-3h6"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="reverse" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#overview" aria-label="ApexRelRec home">
+      <svg viewBox="0 0 38 36" aria-hidden="true"><path fill="#67e1cd" d="M0 32 17 2h5L8 32Z"/><path fill="#fff" d="m13 32 7-14 4 7-4 7zm9-19 4-7 12 26h-8z"/></svg>
+      ApexRelRec
+    </a>
+    <nav aria-label="Primary">
+      <a href="#overview">Overview</a>
+      <a href="#recovery">Recovery lab</a>
+      <a href="#admin">Administration</a>
+    </nav>
+    <a class="portal-link" href="/student" target="_blank" rel="noopener">Student portal <svg><use href="#arrow"/></svg></a>
+  </div>
+</header>
+<main class="wrap" id="workspace" data-page="overview">
+  <div class="hero">
+    <div><div class="eyebrow">Northbridge Institute of Technology <span class="slash">/</span> Local simulation</div>
+      <h1 id="title">Operations overview</h1>
+    </div>
+    <div class="actions">
+      <span class="connection" id="connection" role="status">Connecting</span>
+      <a href="#recovery" class="button primary" data-view="overview"><svg><use href="#play"/></svg><span id="labLink">Run a drill</span></a>
+    </div>
+  </div>
+  <div class="notice" role="alert" id="warning" hidden></div>
+  <section class="metrics" data-view="overview" aria-label="Student service metrics">
+    <article><div class="caption"><svg><use href="#pulse"/></svg>Request rate</div><div class="number"><strong id="rps">—</strong> req/s</div><small id="requests">Waiting for requests</small></article>
+    <article><div class="caption"><svg><use href="#clock"/></svg>Latency <span>p95</span></div><div class="number"><strong id="p95">—</strong> ms</div><small id="dbTime">Database latency</small></article>
+    <article><div class="caption"><svg><use href="#people"/></svg>In flight</div><div class="number"><strong id="active">—</strong> requests</div><small id="queue">Queue depth</small></article>
+    <article><div class="caption"><svg><use href="#fail"/></svg>Failed requests</div><div class="number"><strong id="errors">—</strong></div><small id="errorRate">Error rate</small></article>
+  </section>
+
+  <div class="grid" data-view="overview">
+    <section class="panel graph">
+      <div class="spread"><h2>Live telemetry</h2>
+        <div class="switch" aria-label="Telemetry series" role="group">
+          <button data-chart="host" aria-pressed="true">Host</button><button data-chart="p95">Latency</button><button data-chart="rps">Traffic</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="plot">
+        <svg id="chart" role="img" aria-label="Recent host activity"></svg>
+        <div class="hint" id="hint" hidden></div>
+      </div>
+      <div class="bottomline"><span id="uptime">Uptime —</span><span id="memory">Process memory —</span></div>
+    </section>
+    <section class="panel shift">
+      <div class="spread"><h2><svg><use href="#moon"/></svg>Six-hour shift</h2><span class="tag" id="shiftState">—</span></div>
+      <div class="shift-data">
+        <div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48"/><circle id="arc" cx="55" cy="55" r="48" pathLength="100" stroke-dasharray="0 100"/></svg><b id="percent">—</b></div>
+        <div><div class="mono" id="elapsed">00:00:00</div><small>of 06:00:00 monitored</small><p id="counts">Waiting for shift</p></div>
+      </div>
+      <div id="shiftNote" hidden></div>
+      <button type="button" id="shiftButton" disabled>Start shift</button>
+      <div class="downloads" id="downloads" hidden>
+        <a href="/report" download><svg><use href="#download"/></svg><span id="reportLink">Report</span></a>
+        <a href="/log" download><svg><use href="#download"/></svg><span id="logLink">Run log</span></a>
+      </div>
+      <a class="prereq" href="#admin" id="prereq" hidden>Review quality checks →</a>
+      <div class="baseline" id="baseline"></div>
+    </section>
+  </div>
+
+  <div class="notice" role="status" id="lock" hidden></div>
+  <div class="grid" data-view="recovery">
+    <section class="panel">
+      <h2>Controlled failure</h2>
+      <p>Choose one scenario. Only the local exam service is affected.</p>
+      <div id="scenarios" class="scenarios" role="group" aria-label="Drill scenario">
+        <button data-drill="surge" aria-pressed="true"><svg><use href="#pulse"/></svg>Traffic surge<small>Build up the worker queue.</small></button>
+        <button data-drill="crash"><svg><use href="#box"/></svg>Service crash<small>Stop the exam worker and verify its restart.</small></button>
+        <button data-drill="slow"><svg><use href="#db"/></svg>Slow database<small>Introduce a delay on reads.</small></button>
+        <button data-drill="rollback"><svg><use href="#reverse"/></svg>Failed fix<small>Test rollback with a bad configuration.</small></button>
+      </div>
+      <div class="spread"><small id="phase" role="status">Select a scenario</small><button class="primary" id="drillButton" disabled><svg><use href="#play"/></svg>Run drill</button></div>
+    </section>
+    <section class="panel">
+      <div class="spread"><h2>Latest outcome</h2><span id="verdict" class="tag" hidden></span></div>
+      <p id="outcome">Run a drill to compare measurements.</p>
+      <div id="outcomeData" hidden>
+        <small class="kicker">p95 response time</small>
+        <div class="compare" id="compare"></div>
+        <table><thead><tr><th>Measurement</th><th>Before</th><th id="trialHead">After</th><th id="restoredHead" hidden>Restored</th></tr></thead><tbody id="measurements"></tbody></table>
+        <p id="diagnosis"></p>
+        <dl id="proposal"></dl>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid admin" data-view="admin">
+    <section class="panel">
+      <div class="spread"><h2>Result publication</h2><span class="tag" id="visibility">—</span></div>
+      <p id="publication">Checking student access…</p>
+      <form id="schedule">
+        <label for="date">Release in your local time zone</label>
+        <div class="field"><input type="datetime-local" id="date" required><button id="scheduleButton" disabled>Schedule</button></div>
+      </form>
+      <div class="actions"><button class="primary" id="publish" disabled>Publish now</button><button id="withdraw" class="danger" disabled>Withdraw</button></div>
+      <small id="adminNote"></small>
+    </section>
+    <section class="panel">
+      <div class="spread"><h2>Quality checks</h2><span class="tag" id="checksState">—</span></div>
+      <dl id="checks"></dl>
+      <div class="spread"><small id="lastCheck"></small><button id="qualityButton" disabled>Run checks</button></div>
+    </section>
+  </div>
+
+  <section class="health" aria-label="Service health">
+    <div><svg><use href="#box"/></svg><b>Exam service</b><span id="online">—</span></div>
+    <div><svg><use href="#db"/></svg><b>Database</b><span id="database">—</span></div>
+    <div><svg><use href="#stack"/></svg><b>Capacity</b><span id="workers">—</span></div>
+    <div><svg><use href="#reverse"/></svg><b>Restarts</b><span id="restarts">—</span></div>
+  </section>
+  <div class="grid" data-view="activity">
+    <section class="panel">
+      <div class="spread"><h2>Incident timeline</h2>
+        <select id="filter" aria-label="Filter incident timeline"><option value="all">All events</option><option value="issues">Warnings &amp; errors</option><option value="ok">Successes</option></select>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+    <section class="panel">
+      <div class="spread"><h2>Agent activity</h2><small>Omega</small></div>
+      <div id="agents"></div>
+      <dl id="gate"></dl><p class="model" id="model"></p>
+    </section>
+  </div>
+  <footer><span>ApexRelRec &nbsp; / &nbsp; Local simulation</span><span id="updated"></span></footer>
+</main>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirmTitle">Confirm action</h2><p id="confirmBody"></p>
+    <div class="actions"><button value="cancel" autofocus>Cancel</button><button value="yes" class="primary" id="confirmAction">Confirm</button></div>
+  </form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>

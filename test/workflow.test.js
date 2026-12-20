@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { FileMemoryStore } from '@future-agi/omega-memory';
@@ -40,12 +40,27 @@ test('both agents run and store their replies; the log has timestamps but no not
   assert.equal(replies.length, 2);
 });
 
+function interruptPlanner(cwd, ...args) {
+  const worker = fileURLToPath(new URL('./stop-at-plan.js', import.meta.url));
+  return spawnSync(process.execPath, [worker, '--interrupt', ...args], {
+    cwd, encoding: 'utf8', timeout: 15000,
+  });
+}
+
+test('interrupt helper rejects relative and absolute output paths without creating them', t => {
+  const { dir, notesFile } = fixture(t);
+  const cwd = mkdtempSync(join(dirname(dir), 'child-'));
+  for (const output of ['../runs', dir]) {
+    const child = interruptPlanner(cwd, output, notesFile);
+    assert.equal(existsSync(dir), false, `Created output for ${output}`);
+    assert.equal(child.status, 1, child.stderr);
+    assert.match(child.stderr, /Usage/u);
+  }
+});
+
 test('SIGKILL in the planner: restart with no notes file uses the saved extractor result once', async t => {
   const options = fixture(t);
-  const worker = fileURLToPath(new URL('./stop-at-plan.js', import.meta.url));
-  const child = spawnSync(process.execPath, [worker, '--interrupt', options.dir, options.notesFile], {
-    encoding: 'utf8', timeout: 15000,
-  });
+  const child = interruptPlanner(dirname(options.notesFile));
   assert.equal(child.signal, 'SIGKILL', child.stderr);
   const saved = readProgress(options.dir);
   assert.deepEqual(saved.checkpoint.completedNodeIds, ['input', 'extract']);

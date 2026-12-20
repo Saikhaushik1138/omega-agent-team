@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { appendFileSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-function replaceFile(path, text) {
+export function replaceFile(path, text) {
   // The rename publishes a whole file or leaves the previous version intact.
   const temp = `${path}.${randomUUID()}.tmp`;
   writeFileSync(temp, text, { flag: 'wx', mode: 0o600, flush: true });

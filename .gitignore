@@ -136,4 +136,6 @@ dist
 .pnp.*
 notes.md
 lcov.info
-Runs/
+[Rr]uns/
+
+lcov-browser.info
