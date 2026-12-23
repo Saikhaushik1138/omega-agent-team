@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "status": "complete",
+    "startedAt": "2026-12-20T05:57:04.660Z",
+    "updatedAt": "2026-12-20T11:57:17.632Z",
+    "activeMs": 21608872,
+    "goal": 21600000,
+    "resumes": 0,
+    "gaps": 0
+  },
+  "operator": {
+    "status": "complete",
+    "startedAt": "2026-12-20T17:06:35.295Z",
+    "updatedAt": "2026-12-21T16:20:26.751Z",
+    "activeMs": 21601341,
+    "goal": 21600000,
+    "resumes": 1,
+    "gaps": 19
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "issues": [
+    {
+      "file": "src/desk.js",
+      "row": 29,
+      "rule": "javascript:S2189",
+      "issue": "'online' is not modified in this loop.",
+      "source": "    while (online && queue.length && pending.size < config.workers) {"
+    },
+    {
+      "file": "src/nightwatch.js",
+      "row": 23,
+      "rule": "javascript:S2871",
+      "issue": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "source": "  for (const file of paths.sort()) hash.update(file).update(readFileSync(file));"
+    },
+    {
+      "file": "src/operator.js",
+      "row": 14,
+      "rule": "javascript:S6959",
+      "issue": "Add an initial value to this \"reduce()\" call.",
+      "source": "  const total = times.reduce((n,t) => n + Object.values(t).reduce((a,b) => a+b),0);"
+    },
+    {
+      "file": "src/web/console.js",
+      "row": 425,
+      "rule": "javascript:S9383",
+      "issue": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "source": "poll();"
+    },
+    {
+      "file": "src/web/index.html",
+      "row": 156,
+      "rule": "Web:S6850",
+      "issue": "Headings must have content and the content must be accessible by a screen reader.",
+      "source": "    <h2 id=\"confirmTitle\"></h2><p id=\"confirmBody\"></p>"
+    },
+    {
+      "file": "src/web/student.html",
+      "row": 139,
+      "rule": "Web:S6850",
+      "issue": "Headings must have content and the content must be accessible by a screen reader.",
+      "source": "            <h1 id=\"student\" tabindex=\"-1\"></h1>"
+    },
+    {
+      "file": "src/web/student.js",
+      "row": 135,
+      "rule": "javascript:S9383",
+      "issue": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "source": "    if (now >= retryAfter) checkPublication();"
+    },
+    {
+      "file": "src/web/student.js",
+      "row": 212,
+      "rule": "javascript:S9383",
+      "issue": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "source": "  lookup({ id: registration.value.toUpperCase(), dob: birthDate.value });"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/desk.js",
+      "row": 29,
+      "replacement": "    while (queue.length && pending.size < config.workers) { if (!online) break;"
+    },
+    {
+      "file": "src/nightwatch.js",
+      "row": 23,
+      "replacement": "  for (const file of paths.sort((a, b) => a.localeCompare(b, 'en'))) hash.update(file).update(readFileSync(file));"
+    },
+    {
+      "file": "src/operator.js",
+      "row": 14,
+      "replacement": "  const total = times.reduce((n,t) => n + Object.values(t).reduce((a,b) => a+b,0),0);"
+    },
+    {
+      "file": "src/web/console.js",
+      "row": 425,
+      "replacement": "poll().catch(error => console.error('Failed to refresh the console:', error));"
+    },
+    {
+      "file": "src/web/index.html",
+      "row": 156,
+      "replacement": "    <h2 id=\"confirmTitle\">Confirm action</h2><p id=\"confirmBody\"></p>"
+    },
+    {
+      "file": "src/web/student.html",
+      "row": 139,
+      "replacement": "            <h1 id=\"student\" tabindex=\"-1\">Student results</h1>"
+    },
+    {
+      "file": "src/web/student.js",
+      "row": 135,
+      "replacement": "    if (now >= retryAfter) checkPublication().catch(error => console.error('Failed to check publication status:', error));"
+    },
+    {
+      "file": "src/web/student.js",
+      "row": 212,
+      "replacement": "  lookup({ id: registration.value.toUpperCase(), dob: birthDate.value }).catch(error => console.error('Failed to retrieve student results. Please try again.', error));"
+    }
+  ]
+}

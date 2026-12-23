@@ -1,0 +1,41 @@
+{
+  "metrics": [
+    {
+      "scenario": "surge",
+      "verdict": "keep",
+      "source": "fresh",
+      "beforeMs": 274,
+      "trialMs": 70,
+      "finalMs": 70,
+      "correct": 24
+    },
+    {
+      "scenario": "slow",
+      "verdict": "keep",
+      "source": "fresh",
+      "beforeMs": 240,
+      "trialMs": 69,
+      "finalMs": 69,
+      "correct": 24
+    },
+    {
+      "scenario": "crash",
+      "verdict": "restored",
+      "source": "fresh",
+      "beforeMs": null,
+      "trialMs": 71,
+      "finalMs": 71,
+      "correct": 24
+    },
+    {
+      "scenario": "rollback",
+      "verdict": "rollback",
+      "source": "cached",
+      "beforeMs": 278,
+      "trialMs": 948,
+      "finalMs": 70,
+      "correct": 24
+    }
+  ],
+  "advice": "Before results day, run a fresh rollback test to confirm that undoing a slow change restores speed and keeps results correct."
+}

@@ -26,7 +26,7 @@
 <header>
   <div class="wrap top">
     <a class="brand" href="#overview" aria-label="ApexRelRec home">
-      <svg viewBox="0 0 38 36" aria-hidden="true"><path fill="#67e1cd" d="M0 32 17 2h5L8 32Z"/><path fill="#fff" d="m13 32 7-14 4 7-4 7zm9-19 4-7 12 26h-8z"/></svg>
+      <svg viewBox="0 0 38 36" aria-hidden="true"><path fill="#dfacb8" d="M0 32 17 2h5L8 32Z"/><path fill="#fff" d="m13 32 7-14 4 7-4 7zm9-19 4-7 12 26h-8z"/></svg>
       ApexRelRec
     </a>
     <nav aria-label="Primary">
@@ -72,9 +72,10 @@
     <section class="panel shift">
       <div class="spread"><h2><svg><use href="#moon"/></svg>Six-hour shift</h2><span class="tag" id="shiftState">—</span></div>
       <div class="shift-data">
-        <div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48"/><circle id="arc" cx="55" cy="55" r="48" pathLength="100" stroke-dasharray="0 100"/></svg><b id="percent">—</b></div>
         <div><div class="mono" id="elapsed">00:00:00</div><small>of 06:00:00 monitored</small><p id="counts">Waiting for shift</p></div>
+        <b id="percent">—</b>
       </div>
+      <progress id="arc" aria-label="Monitored shift time" max="100" value="0"></progress>
       <div id="shiftNote" hidden></div>
       <button type="button" id="shiftButton" disabled>Start shift</button>
       <div class="downloads" id="downloads" hidden>

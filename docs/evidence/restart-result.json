@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-20T12:25:40.637Z",
+  "scenario": "surge",
+  "width": 8,
+  "seed": 9,
+  "certified": false,
+  "before": {
+    "count": 24,
+    "errors": 0,
+    "errorRate": 0,
+    "incorrect": 0,
+    "p95": 279,
+    "throughput": 29,
+    "depth": 7,
+    "wait": 245,
+    "offline": false,
+    "dbMs": 2
+  },
+  "kind": "queue",
+  "diagnosis": "Worker saturation · increase capacity",
+  "gate": "PASSED",
+  "patch": {
+    "workers": 4,
+    "delayMs": 0,
+    "restart": false
+  },
+  "proposal": "Tirion · 4 workers, 0 ms injection",
+  "settings": {
+    "workers": 4,
+    "delayMs": 0,
+    "restart": false
+  },
+  "after": {
+    "count": 24,
+    "errors": 0,
+    "errorRate": 0,
+    "incorrect": 0,
+    "p95": 70,
+    "throughput": 116,
+    "depth": 4,
+    "wait": 36,
+    "offline": false,
+    "dbMs": 2
+  },
+  "restored": null,
+  "verdict": "keep",
+  "endedAt": "2026-12-20T12:25:57.335Z"
+}

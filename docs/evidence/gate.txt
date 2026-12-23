@@ -1,0 +1,14 @@
+[ERROR] ScannerEngine: QUALITY GATE STATUS: FAILED - View details on http://127.0.0.1:9000/dashboard?id=omega-agent-team
+
+NightWatch · 8 source findings from local SonarQube.
+Omega · handing the findings to Tirion.
+Review 8 proposed edits in runs/review/1797769405537.json. No files changed.
+
+[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://127.0.0.1:9000/dashboard?id=omega-agent-team
+ok NightWatch Local release checks: PASSED
+│ tests   │ 'PASSED'                                                           │
+│ audit   │ 'PASSED'                                                           │
+│ sonar   │ 'PASSED'                                                           │
+│ at      │ '2026-12-20T12:24:26.032Z'                                         │
+│ digest  │ '7ef217798391e869688d599221f432fa089475e1b6d8ec35647aea8449d32528' │
+│ issues  │ 0                                                                  │

@@ -1,0 +1,5 @@
+src/fixture.js · 1451 bytes
+tirion: completed in 18s · no tool calls · gpt-6.3-astra · 12,229 input and 704 output tokens · $0.03
+
+src/triage.js · 1097 bytes
+tirion: completed in 22s, no tool calls, gpt-6.3-astra, 12,154 input and 748 output tokens, $0.11

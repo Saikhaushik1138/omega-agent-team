@@ -1,0 +1,28 @@
+{"timestamp":"2026-12-20T12:25:40.761Z","kind":"started","at":"2026-12-20T12:25:40.637Z"}
+{"timestamp":"2026-12-20T12:25:40.781Z","kind":"workflow.step.finished","nodeId":"input"}
+{"timestamp":"2026-12-20T12:25:40.788Z","kind":"checkpoint","next":["observer"]}
+{"timestamp":"2026-12-20T12:25:40.827Z","kind":"action","agent":"SurgeSentinel","message":"Replaying 24 synthetic results at concurrency 8."}
+{"timestamp":"2026-12-20T12:25:41.681Z","kind":"workflow.step.finished","nodeId":"observer"}
+{"timestamp":"2026-12-20T12:25:41.690Z","kind":"checkpoint","next":["diagnostician"]}
+{"timestamp":"2026-12-20T12:25:41.702Z","kind":"action","agent":"SurgeSentinel","message":"Worker saturation · increase capacity"}
+{"timestamp":"2026-12-20T12:25:41.707Z","kind":"workflow.step.finished","nodeId":"diagnostician"}
+{"timestamp":"2026-12-20T12:25:41.716Z","kind":"checkpoint","next":["nightwatch"]}
+{"timestamp":"2026-12-20T12:25:41.765Z","kind":"action","agent":"NightWatch","message":"Tests, dependencies and SonarQube: PASSED"}
+{"timestamp":"2026-12-20T12:25:41.770Z","kind":"workflow.step.finished","nodeId":"nightwatch"}
+{"timestamp":"2026-12-20T12:25:41.777Z","kind":"checkpoint","next":["engineer"]}
+{"timestamp":"2026-12-20T12:25:55.645Z","kind":"action","agent":"DevResurrect","message":"Tirion · 4 workers, 0 ms injection"}
+{"timestamp":"2026-12-20T12:25:55.649Z","kind":"workflow.step.finished","nodeId":"engineer"}
+{"timestamp":"2026-12-20T12:25:55.657Z","kind":"checkpoint","next":["recovery"]}
+{"timestamp":"2026-12-20T12:25:55.692Z","kind":"action","agent":"DevResurrect","message":"Candidate active. Checkpoint before replay."}
+{"timestamp":"2026-12-20T12:25:55.696Z","kind":"candidate.applied","settings":{"workers":4,"delayMs":0,"restart":false}}
+{"timestamp":"2026-12-20T12:25:55.700Z","kind":"workflow.step.finished","nodeId":"recovery"}
+{"timestamp":"2026-12-20T12:25:55.708Z","kind":"checkpoint","next":["verifier"]}
+{"timestamp":"2026-12-20T12:25:55.712Z","kind":"proof.interrupt"}
+{"timestamp":"2026-12-20T12:25:57.022Z","kind":"resumed","at":"2026-12-20T12:25:40.637Z"}
+{"timestamp":"2026-12-20T12:25:57.276Z","kind":"action","agent":"Verifier","message":"keep · 24/24 results matched."}
+{"timestamp":"2026-12-20T12:25:57.288Z","kind":"workflow.step.finished","nodeId":"verifier"}
+{"timestamp":"2026-12-20T12:25:57.298Z","kind":"checkpoint","next":["final"]}
+{"timestamp":"2026-12-20T12:25:57.311Z","kind":"workflow.step.finished","nodeId":"final"}
+{"timestamp":"2026-12-20T12:25:57.320Z","kind":"checkpoint","next":[]}
+{"timestamp":"2026-12-20T12:25:57.329Z","kind":"checkpoint","next":[]}
+{"timestamp":"2026-12-20T12:25:57.339Z","kind":"completed","verdict":"keep"}

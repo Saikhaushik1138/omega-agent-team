@@ -13,10 +13,10 @@ const titles = { overview: 'Operations overview', recovery: 'Recovery lab', admi
 const scenarios = { surge: 'Traffic surge', crash: 'Service crash', slow: 'Slow database', rollback: 'Failed fix' };
 const shifts = { idle: 'Start six-hour shift', paused: 'Resume shift', running: 'Pause shift', complete: 'Shift completed', halted: 'Shift halted' };
 const metrics = {
-  cpu: { title: 'CPU', unit: '%', color: '#008675' },
-  ram: { title: 'RAM', unit: '%', color: '#e47752' },
-  p95: { title: 'Latency p95', unit: ' ms', color: '#008675' },
-  rps: { title: 'Request rate', unit: ' req/s', color: '#008675' },
+  cpu: { title: 'CPU', unit: '%', color: '#89485e' },
+  ram: { title: 'RAM', unit: '%', color: '#826543' },
+  p95: { title: 'Latency p95', unit: ' ms', color: '#89485e' },
+  rps: { title: 'Request rate', unit: ' req/s', color: '#89485e' },
 };
 const ui = { data: null, page: 'overview', series: 'host', scenario: 'surge', pending: false, online: false };
 let toastTimer;
@@ -109,8 +109,7 @@ function shiftPanel({ shift, baseline, last, publication, quality, live }) {
   tag('shiftState', shift.status, tone(shift.status));
   const percent = shift.status === 'complete' ? 100 : Math.floor(fraction * 1000) / 10;
   text('percent', percent + '%');
-  el('arc').setAttribute('stroke-dasharray', (fraction * 100) + ' 100');
-  el('arc').style.visibility = fraction ? 'visible' : 'hidden';
+  el('arc').value = fraction * 100;
   text('elapsed', duration(shift.activeMs / 1000));
   text('counts', format(shift.count) + ' trials · ' + format(shift.flags) + ' flags');
   const note = live === false ? 'For timed shifts, start the Tirion operator with npm run studio.' : progressNote(shift);
@@ -342,7 +341,7 @@ function axes(points, area) {
   const unit = metrics[tracks()[0]].unit;
   for (let i = 0; i <= 4; i++) {
     const y = bottom - i * (bottom - top) / 4;
-    svg('line', { x1:left, x2:right, y1:y, y2:y, stroke:'#e4eaec', 'stroke-width':1, 'stroke-dasharray':i ? '4 3' : 'none' });
+    svg('line', { x1:left, x2:right, y1:y, y2:y, stroke:'#ded1c7', 'stroke-width':1, 'stroke-dasharray':i ? '4 3' : 'none' });
     svg('text', { x:left - 10, y:y + 4, 'text-anchor':'end' }).textContent = format(max * i / 4, 1) + (unit === '%' ? '%' : '');
   }
   const labels = Math.min(points.length, Math.floor((right - left) / 91) + 1);

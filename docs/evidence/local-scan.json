@@ -1,0 +1,57 @@
+{
+  "project": "omega-agent-team",
+  "server": "127.0.0.1:9000",
+  "taskId": "ecebbf2b-6128-432e-a348-0ae732f7bb25",
+  "analysisId": "1abc85ce-a9f9-4524-ad54-b927980ee2dc",
+  "completed": "2026-12-23T20:36:44+0530",
+  "sourceDigest": "d3dfb948ee67c62f7f78c92ffc88387fff6569b689cb09fbe083ddc3484bd2b5",
+  "qualityGate": "OK",
+  "conditions": [
+    {
+      "status": "OK",
+      "metricKey": "new_coverage",
+      "comparator": "LT",
+      "errorThreshold": "80",
+      "actualValue": "88.2"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_duplicated_lines_density",
+      "comparator": "GT",
+      "errorThreshold": "3",
+      "actualValue": "0.0"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_violations",
+      "comparator": "GT",
+      "errorThreshold": "0",
+      "actualValue": "0"
+    }
+  ],
+  "ignoredConditions": false,
+  "openIssues": 0,
+  "measures": {
+    "coverage": "89.2",
+    "reliability_rating": "1.0",
+    "duplicated_lines_density": "0.0",
+    "security_rating": "1.0",
+    "ncloc": "3454",
+    "sqale_rating": "1.0"
+  },
+  "scannerOutput": [
+    "ℹ tests 43",
+    "ℹ pass 43",
+    "ℹ fail 0",
+    "Browser checks passed. Line coverage 94.12%.",
+    "[INFO]  ScannerEngine: 47 files indexed (done) | time=4ms",
+    "[WARN]  ScannerEngine: Missing blame information for the following files:",
+    "[WARN]  ScannerEngine:   * src/web/student.html",
+    "[WARN]  ScannerEngine:   * src/web/console.js",
+    "[WARN]  ScannerEngine:   * src/web/index.html",
+    "[WARN]  ScannerEngine:   * src/web/console.css",
+    "[WARN]  ScannerEngine:   * src/web/student.css",
+    "[WARN]  ScannerEngine: This may lead to missing/broken features in SonarQube",
+    "[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://127.0.0.1:9000/dashboard?id=omega-agent-team"
+  ]
+}
