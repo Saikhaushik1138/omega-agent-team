@@ -1,0 +1,65 @@
+{
+  "project": "omega-agent-team",
+  "server": "127.0.0.1:9000",
+  "taskId": "67edf456-2769-4755-9196-ccb681a13ac4",
+  "analysisId": "f537a930-286a-4c2b-8aae-59690bb52f67",
+  "completed": "2026-12-23T22:01:24+0530",
+  "sourceDigest": "a3678c7bb8f904bb3f10272a0ce306e001ad4b7f2bd730e76ff6ef137dc07a95",
+  "qualityGate": "OK",
+  "conditions": [
+    {
+      "status": "OK",
+      "metricKey": "new_coverage",
+      "comparator": "LT",
+      "errorThreshold": "80",
+      "actualValue": "88.3"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_duplicated_lines_density",
+      "comparator": "GT",
+      "errorThreshold": "3",
+      "actualValue": "0.0"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_violations",
+      "comparator": "GT",
+      "errorThreshold": "0",
+      "actualValue": "0"
+    }
+  ],
+  "ignoredConditions": false,
+  "openIssues": 0,
+  "measures": {
+    "coverage": "89.3",
+    "reliability_rating": "1.0",
+    "duplicated_lines_density": "0.0",
+    "security_rating": "1.0",
+    "ncloc": "3472",
+    "sqale_rating": "1.0"
+  },
+  "scannerOutput": [
+    "ℹ tests 44",
+    "ℹ pass 44",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ all files       |  96.75 |    91.13 |   96.28 | ",
+    "Browser checks passed. Line coverage 94.12%.",
+    "[INFO]  ScannerEngine: 47 files indexed (done) | time=4ms",
+    "[WARN]  ScannerEngine: Missing blame information for the following files:",
+    "[WARN]  ScannerEngine:   * src/desk-worker.js",
+    "[WARN]  ScannerEngine:   * src/academy.js",
+    "[WARN]  ScannerEngine:   * src/desk.js",
+    "[WARN]  ScannerEngine:   * test/desk.test.js",
+    "[WARN]  ScannerEngine:   * test/browser.mjs",
+    "[WARN]  ScannerEngine: This may lead to missing/broken features in SonarQube",
+    "[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on http://127.0.0.1:9000/dashboard?id=omega-agent-team"
+  ],
+  "scope": {
+    "sources": "src",
+    "tests": "test",
+    "browser": "test/browser.mjs checks the offline evidence page separately. The local scanner does not index docs/."
+  }
+}

@@ -1,5 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
 
+// A worker opens one of these fixed files in the directory selected by its supervisor.
+export const deskDatabases = Object.freeze({
+  studio: 'academy.sqlite',
+  proof: 'records.sqlite',
+  desk: 'desk.sqlite',
+  incident: 'results.sqlite',
+});
+
 export const samples = [
   { id: 'AR2600001', dob: '2005-03-14' },
   { id: 'AR2600002', dob: '2004-11-08' },

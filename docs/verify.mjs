@@ -15,7 +15,7 @@ const records = path => read(path).trim().split(/\r?\n/).map(line => JSON.parse(
 const timing = JSON.parse(read('evidence/timing.json'));
 
 function checkBuild() {
-  const scan = JSON.parse(read('evidence/local-scan.json'));
+  const scan = JSON.parse(read('evidence/worker-scan.json'));
   assert.equal(scan.qualityGate, 'OK');
   assert.equal(scan.ignoredConditions, false);
   assert.ok(scan.conditions.length && scan.conditions.every(condition => condition.status === 'OK'));

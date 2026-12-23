@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { syncBuiltinESMExports } from 'node:module';
 import { once } from 'node:events';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { openAcademy, samples } from '../src/academy.js';
 import { createDesk, faults, healthy, makeBatch, probe } from '../src/desk.js';
 
@@ -25,6 +26,26 @@ async function fixture(t) {
   assert.equal(new Set(batch.map(x => x.id)).size, 24);
   return { db, desk, batch, events };
 }
+
+test('the worker rejects direct starts, arguments and unknown database IDs before opening SQLite', async t => {
+  const worker = new URL('../src/desk-worker.js', import.meta.url);
+  const cwd = mkdtempSync(join(tmpdir(), 'apex-worker-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const direct = childProcess.spawnSync(process.execPath, [fileURLToPath(worker)], {
+    cwd, env: { APEX_DESK_DATABASE: 'studio' }, encoding: 'utf8', timeout: 5000,
+  });
+  assert.equal(direct.status, 1);
+  assert.match(direct.stderr, /supervisor/);
+  for (const [args, database] of [[['extra.sqlite'], 'studio'], [[], 'unknown.sqlite'], [[], 'constructor']]) {
+    const child = childProcess.fork(worker, args, {
+      cwd, env: { APEX_DESK_DATABASE: database }, execArgv: [], silent: true, timeout: 5000,
+    });
+    const [code] = await once(child, 'exit');
+    assert.equal(code, 1);
+  }
+  assert.throws(() => createDesk(join(cwd, 'unlisted.sqlite')), /Unknown results database/);
+  assert.deepEqual(readdirSync(cwd), []);
+});
 
 test('a surge queues work and the replay serves the same 24 correct transcripts', async t => {
   const { desk, batch } = await fixture(t);

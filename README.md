@@ -68,7 +68,7 @@ Omega runs the six steps using local providers. The live engineer calls the Tiri
 
 During development, a separate Omega workflow sent eight local SonarQube findings and their source lines to Tirion. Five suggested lines went in verbatim. Three were adapted, including two that surface errors in the UI. The next local scan passed with zero open issues. [Eight proposed edits](docs/evidence/review.json) · [Reviewed code](docs/architecture.md#how-tirion-helped-build-the-verifier) · [Local rescan](docs/evidence/gate.txt)
 
-**December 23 local SonarQube scan** · 3,454 lines of code, 89.2% overall coverage, 88.2% new-code coverage and zero open issues. All three gate conditions passed. The evidence reader checks the source digest against this scan. [Local measurements and scanner warnings](docs/evidence/local-scan.json)
+**December 23 local SonarQube rescan** · 3,472 lines of code, 89.3% overall coverage, 88.3% new-code coverage and zero open issues. All three local gate conditions passed. The evidence reader compares the source digest with the [worker rescan](docs/evidence/worker-scan.json). The offline walkthrough shows the [earlier December 23 scan](docs/evidence/local-scan.json) alongside the December 20 code review. [Cloud and local checks](docs/architecture.md#which-code-passed-the-gate)
 
 ## What ran during Night Shift
 

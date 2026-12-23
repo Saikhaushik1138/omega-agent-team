@@ -1,8 +1,12 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { openAcademy } from './academy.js';
+import { deskDatabases, openAcademy } from './academy.js';
 
-// Only the supervisor can address this process. No external server or shell.
-const db = openAcademy(process.argv[2]);
+if (!process.connected || process.argv.length !== 2) {
+  throw new Error('Start the results worker through the supervisor without arguments');
+}
+const database = process.env.APEX_DESK_DATABASE;
+if (!Object.hasOwn(deskDatabases, database)) throw new Error('Unknown results database');
+const db = openAcademy(deskDatabases[database]);
 process.on('disconnect', () => process.exit(0));
 process.on('message', async ({ ticket, id, dob, delayMs }) => {
   await delay(32); // Fixed service time in the simulation.

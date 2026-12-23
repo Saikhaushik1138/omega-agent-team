@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -132,6 +133,57 @@ async function checkDrill(page) {
   assert.equal(record.certified, false);
 }
 
+function checkEvidencePolicy(url) {
+  const html = readFileSync(url, 'utf8').replaceAll('\r\n', '\n');
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/u)?.[1];
+  assert.ok(policy, 'Missing evidence page content security policy');
+  const rules = policy.split(';').map(rule => rule.trim());
+  assert.ok(rules.includes("default-src 'none'"));
+  for (const tag of ['script', 'style']) {
+    const block = html.split('<' + tag + '>')[1].split('</' + tag + '>')[0];
+    const hash = createHash('sha256').update(block).digest('base64');
+    const expected = tag + "-src 'sha256-" + hash + "'";
+    assert.ok(rules.includes(expected), 'Review the changed block before updating the policy to ' + expected);
+  }
+}
+
+async function checkEvidence(browser) {
+  const file = new URL('../docs/evidence.html', import.meta.url);
+  checkEvidencePolicy(file);
+  const url = file.href;
+  // Inspect the shipped headings before the interactive views replace their text.
+  const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false });
+  await staticPage.goto(url);
+  const headings = await staticPage.locator('h1, h2, h3').allTextContents();
+  assert.ok(headings.length > 0 && headings.every(title => title.trim().length > 0));
+  await staticPage.close();
+
+  const page = await browser.newPage({ offline: true });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto(url);
+  assert.deepEqual(errors, []);
+  assert.equal(await page.locator('#decision').textContent(), 'Keep');
+  await page.locator('#change').click();
+  assert.equal(await page.locator('#decision').textContent(), 'Reject');
+  await page.locator('nav a[href="#review"]').click();
+  await visibleText(page, 'issueTitle', 'original line');
+  await visibleText(page, 'finalTitle', 'Reviewed source · line');
+  await page.locator('nav a[href="#handoff"]').click();
+  await page.locator('#block').click();
+  await visibleText(page, 'adviceTitle', 'Omega stops');
+  await page.locator('nav a[href="#logs"]').click();
+  await page.locator('#run').selectOption('operator');
+  await visibleText(page, 'logTitle', '357 SQLite drills');
+  await visibleText(page, 'trialTitle', 'Trial 145');
+  await checkLayout(page, 390);
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 async function coverage(pages) {
   const map = coverageLib.createCoverageMap({});
   const sources = new Map([
@@ -188,6 +240,7 @@ try {
 async function checkPages(url) {
   const browser = await chromium.launch();
   try {
+    await checkEvidence(browser);
     await run(browser, url);
   } finally {
     await browser.close();

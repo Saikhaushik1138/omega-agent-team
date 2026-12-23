@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-To/rNuK8XBoGu4ew2yliUa6YTf8w6phHft3099zdEdE='; style-src 'sha256-8k0/o4kGrIcITNVKzWiF7gIulIyzTwcrXfTr7yXuAyU='; base-uri 'none'; form-action 'none'">
 <title>ApexRelRec · Night Shift evidence</title>
 <style>
 :root { --ink:#1f2729; --muted:#526165; --paper:#f7f6f1; --line:#d6dbd6; --green:#096653; --wine:#8b3353; --mint:#dff3e9; --pink:#f9e5eb; --head:#162f2f; --gold:#ebd49a; }
@@ -61,6 +61,9 @@ button:disabled { opacity:.45; cursor:default }
 button.primary { background:var(--head); color:white; border-color:var(--head) }
 button.primary:hover { background:var(--green) }
 .actions { margin-top:20px; gap:10px }
+.actions .sub { margin:0 }
+.threshold { margin-top:9px }
+#jumps { justify-content:flex-start; margin-bottom:20px }
 input { width:89px; font-variant-numeric:tabular-nums }
 .bar { margin:6px 0 17px; border-radius:4px; height:13px; background:#f1f2f0; overflow:hidden }
 .bar span { background:var(--green); display:block; height:100%; border-radius:4px }
@@ -140,18 +143,18 @@ blockquote { margin:18px 0 0; font:24px/1.45 Georgia,serif; color:var(--head) }
    <p class="sub">Fictional transcript · Semester IV</p>
    <table><thead><tr><th>Subject</th><th class="num">Expected</th><th class="num">Returned</th></tr></thead><tbody id="subjects" class="courses"></tbody></table>
    <div class="row stack"><strong>Reported total</strong><span class="metric">552 / 600</span></div>
-   <div class="actions"><button class="primary" id="change"></button><span class="sub" style="margin:0">CS241 · Algorithms</span></div>
+   <div class="actions"><button class="primary" id="change">Change 95 to 94</button><span class="sub">CS241 · Algorithms</span></div>
   </article>
   <article class="panel">
    <div class="row"><h2>Verifier decision</h2><span id="decision" class="pill"></span></div>
    <p class="sub">Same 24 lookups · Eight at a time</p>
    <div class="row"><span>Burst p95</span><strong id="bTime"></strong></div>
-   <div class="bar before"><span style="width:100%"></span></div>
+   <div class="bar before"><span></span></div>
    <div class="row"><span>Replay p95</span><strong id="aTime"></strong></div>
    <div class="bar"><span id="speed"></span></div>
    <hr>
    <div class="row"><span>Exact transcript matches</span><strong id="matches"></strong></div>
-   <div class="row" style="margin-top:9px"><span>Required p95 reduction</span><strong>20% or more</strong></div>
+   <div class="row threshold"><span>Required p95 reduction</span><strong>20% or more</strong></div>
    <div class="explain" id="why" aria-live="polite"></div>
    <p class="note">The verifier compares the full result with a direct SQLite read, including every mark, grade and student identifier.</p>
   </article>
@@ -162,15 +165,15 @@ blockquote { margin:18px 0 0; font:24px/1.45 Georgia,serif; color:var(--head) }
 <section id="review" hidden>
  <p class="eyebrow">Tirion · SonarQube · Source changes</p>
  <h1>Eight findings, line by line.</h1>
- <p class="lead">After a failed local scan, Omega sent the affected lines to Tirion. Five suggestions appear verbatim in the source. Three were adapted during review. The next local scan passed.</p>
+ <p class="lead">After a failed local scan, Omega sent the affected lines to Tirion. Five suggestions appear verbatim in the source. Three were adapted during review. The next local scan passed. Reviewed line numbers refer to build <code>5fa892d</code>.</p>
  <div class="tags" id="scanStats"></div>
  <div class="panel">
   <div class="toolbar"><label>Finding <select id="issue"></select></label><span class="pill" id="reviewStatus"></span></div>
-  <h2 id="issueTitle"></h2>
+  <h2 id="issueTitle">SonarQube finding</h2>
   <p id="issueText" class="sub"></p>
   <h3>Original line</h3><pre id="original"></pre>
   <h3>Tirion proposal</h3><pre id="suggestion"></pre>
-  <h3 id="finalTitle"></h3><pre class="dark" id="source"></pre>
+  <h3 id="finalTitle">Reviewed source</h3><pre class="dark" id="source"></pre>
   <p id="rationale" class="note"></p>
  </div>
  <p class="note">Tirion also generated the initial fixture and the diagnosis and acceptance rules. The code review workflow stores suggestions for a person to inspect. A runtime repair changes only local settings.</p>
@@ -185,8 +188,8 @@ blockquote { margin:18px 0 0; font:24px/1.45 Georgia,serif; color:var(--head) }
   <p class="sub">Separate live demo · Three new proposals and one cached queue repair</p>
   <div class="scroll"><table><thead><tr><th>Drill</th><th>Proposal</th><th>Before p95</th><th>Trial p95</th><th>Final p95</th><th>Verdict</th></tr></thead><tbody id="drillRows"></tbody></table></div>
   <p class="note">The last drill deliberately replaced the proposed settings with a slower configuration. The verifier measured the restored service again.</p>
-  <div class="explain" id="adviceBox" aria-live="polite"><h3 id="adviceTitle"></h3><blockquote id="advice"></blockquote></div>
-  <div class="actions"><button class="primary" id="block"></button></div>
+  <div class="explain" id="adviceBox" aria-live="polite"><h3 id="adviceTitle">Recorded Tirion recommendation</h3><blockquote id="advice"></blockquote></div>
+  <div class="actions"><button class="primary" id="block">Try a blocked gate</button></div>
  </article>
  <p class="note">Offline illustration of the recorded response and the blocked-gate experiment. Run <code>node docs/verify.mjs</code> to replay both through Omega. The CLI checks the exact summaries and counts calls to the recorded-response adapter.</p>
  <details><summary>Inspect exactly what was sent for the recommendation</summary><pre id="payload"></pre></details>
@@ -213,15 +216,15 @@ blockquote { margin:18px 0 0; font:24px/1.45 Georgia,serif; color:var(--head) }
 </section>
 <section id="logs" hidden>
  <p class="eyebrow">Time-stamped local evidence</p>
- <h1 id="logTitle"></h1>
+ <h1 id="logTitle">Six consecutive hours.</h1>
  <p class="lead" id="logIntro"></p>
  <div class="toolbar">
   <label>Run <select id="run"><option value="baseline">347 trials · Continuous</option><option value="operator">357 drills · Expanded</option></select></label>
   <div class="row"><label>Trial <input id="index" type="number" min="1" step="1" value="1"></label><button id="prev">Previous</button><button id="next">Next</button></div>
  </div>
- <div class="row" id="jumps" style="justify-content:flex-start;margin-bottom:20px"></div>
+ <div class="row" id="jumps"></div>
  <div class="panel" aria-live="polite">
-  <div class="row"><h2 id="trialTitle"></h2><span id="trialVerdict" class="pill"></span></div>
+  <div class="row"><h2 id="trialTitle">Trial details</h2><span id="trialVerdict" class="pill"></span></div>
   <p class="sub" id="trialMeta"></p>
   <div class="scroll"><table><thead><tr><th>Batch</th><th>p95</th><th>Errors</th><th>Incorrect</th><th>Max wait</th></tr></thead><tbody id="batches"></tbody></table></div>
   <p class="note" id="decisionNote"></p>

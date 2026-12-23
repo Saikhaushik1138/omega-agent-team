@@ -14,7 +14,7 @@ Tirion also took part in a real code review. A local SonarQube scan failed. Omeg
 
 | Finding | Tirion suggestion | Reviewed implementation |
 | --- | --- | --- |
-| S2189 · queue loop checked a flag that never changed inside it | Break when the worker is offline | [Exit before entering the loop](../src/desk.js#L28-L31) |
+| S2189 · queue loop checked a flag that never changed inside it | Break when the worker is offline | [Exit before entering the loop](../src/desk.js#L32-L35) |
 | S2871 · ordering of files used in the release digest | Supply a comparison function | [Sort with an explicit locale](../src/nightwatch.js#L15-L25) |
 | S6959 · CPU counter reduction lacked a starting value | Start the accumulator at zero | [Initialize both sums](../src/operator.js#L11-L15) |
 | S9383 · three browser calls could drop rejections | Add error handlers | [Show refresh failure in the console](../src/web/console.js#L420-L424), [catch publication errors](../src/web/student.js#L135) and [show lookup errors to the student](../src/web/student.js#L212-L214) |
@@ -34,7 +34,11 @@ The December 20 rescan covers [build 99f61d3](https://github.com/Saikhaushik1138
 | Duplicated lines | At most 3% | 0.0% |
 | New issues | 0 | 0 |
 
-The evidence reader compares the working tree with a digest captured alongside the local scan. It covers the application, tests, package files, lint and scanner settings. Demo helpers have separate tests. The December 23 check ran the regression suite and local scanner. The timed operator also requires a fresh dependency audit. The default branch has its own [SonarQube Cloud check](https://sonarcloud.io/dashboard?id=Saikhaushik1138_omega-agent-team&branch=main).
+The [Cloud check on build 5fa892d](https://github.com/Saikhaushik1138/omega-agent-team/commit/5fa892d9f4fb4af547f252040c0d7a5c4c2fbf74/checks) failed the new-code security requirement. The SQLite worker took a database path from the command line. It now accepts only a supervisor-selected database ID. The evidence page restricts its script and stylesheet to their exact hashes and includes text in all five dynamic headings before JavaScript runs.
+
+The [local rescan at 22:01 IST](evidence/worker-scan.json) measured 3,472 lines, 89.3% overall coverage, 88.3% new-code coverage and zero open issues. The scanner reported missing Git line history on the five modified source and test files. It scans `src` and `test`. The [browser checks](../test/browser.mjs) separately verify the offline HTML, its content security policy and the interactive views. Check [SonarQube Cloud on main](https://sonarcloud.io/dashboard?id=Saikhaushik1138_omega-agent-team&branch=main) for the independent Cloud result.
+
+The evidence reader compares the working tree with the digest recorded for the rescan. It covers the application, tests, package files, lint and scanner settings. Demo helpers have separate tests. The timed operator also requires a fresh dependency audit.
 
 ## Follow a live repair
 
@@ -70,7 +74,7 @@ sequenceDiagram
 
 ### What crosses each boundary
 
-1. **Observation.** The supervisor snapshots 24 expected results directly from SQLite. The worker answers the same batch through a bounded queue. The observer measures latency, depth, wait, availability and transcript mismatches. [Batch and comparison](../src/desk.js#L113-L136)
+1. **Observation.** The supervisor snapshots 24 expected results directly from SQLite. The worker answers the same batch through a bounded queue. The observer measures latency, depth, wait, availability and transcript mismatches. [Batch and comparison](../src/desk.js#L120-L143)
 2. **Diagnosis.** The local policy checks for an outage, then a read at or above 40 ms, then queue depth of at least two and wait of at least 30 ms. An unsupported diagnosis stops the drill. [Decision order](../src/triage.js#L8-L23)
 3. **Quality.** A timed drill needs a passing test suite, dependency audit and local SonarQube result tied to the current source digest. Results expire after 12 hours. A live gate failure blocks the change. [NightWatch](../src/nightwatch.js)
 4. **Proposal.** A new live request carries the symptom, gate and aggregate measurements. The CLI must return exactly `workers`, `delayMs` and `restart`. Policy permits four slots, zero injected delay and a restart only for a crash. The cache key combines the digest and diagnosis. Cached proposals pass through the same validator. [Prompt and allowlist](../src/nightwatch.js#L114-L148)
@@ -97,6 +101,7 @@ On resume the verifier sets the saved capacity and starts the worker if necessar
 
 ## What the drill can establish
 
+- **Worker startup.** The [supervisor](../src/desk.js#L56-L64) chooses the working directory and sends a database ID. The [worker](../src/desk-worker.js#L4-L10) requires an IPC connection, accepts no command-line arguments and looks up a fixed filename before opening SQLite. [Startup checks](../test/desk.test.js#L30-L48)
 - **Data integrity.** The comparison covers the full returned object, including identity, individual marks, grades, total and pass status. Both paths share the seeded database and transcript logic, so a shared source defect could affect both. [Independent fixture and grading tests](../test/academy.test.js)
 - **Workload.** SQLite reads, the queue and the child process are real. The worker adds a fixed 32 ms service cost. The slow-path exercise adds another 85 ms. A slot means one in-flight lookup in the owned service. These timings describe the local machine and the injected workload. [Worker](../src/desk-worker.js)
 - **Scope.** The portal binds to IPv4 loopback. The controller targets its own child over IPC and accepts at most 48 queued requests. The synthetic registration and date-of-birth lookup is for demonstration. A keep verdict is a recommendation. Every drill resets the lab. [HTTP boundary](../src/studio.js) · [Queue](../src/desk.js)

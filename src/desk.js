@@ -1,7 +1,8 @@
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
+import { basename, dirname, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { sampleAt } from './academy.js';
+import { deskDatabases, sampleAt } from './academy.js';
 import { summarize } from './rehearsal.js';
 
 export const healthy = { workers: 4, delayMs: 0 };
@@ -13,6 +14,9 @@ export const faults = {
 };
 
 export function createDesk(path, db, notify) {
+  const directory = dirname(resolve(path));
+  const database = Object.keys(deskDatabases).find(key => deskDatabases[key] === basename(path));
+  if (!database) throw new Error('Unknown results database');
   let child, next = 0, restarts = 0, requests = 0, errors = 0, dbMs = 0;
   let online = false, config = healthy, closing = false, repair;
   const pending = new Map(), queue = [], window = [];
@@ -51,8 +55,11 @@ export function createDesk(path, db, notify) {
   }
   async function spawnWorker() {
     if (child) restarts++;
-    const worker = fork(new URL('./desk-worker.js', import.meta.url), [path], {
-      execArgv: [], env: { PATH: process.env.PATH }, stdio: ['ignore','ignore','inherit','ipc'],
+    const worker = fork(new URL('./desk-worker.js', import.meta.url), [], {
+      cwd: directory,
+      execArgv: [],
+      env: { PATH: process.env.PATH, APEX_DESK_DATABASE: database },
+      stdio: ['ignore','ignore','inherit','ipc'],
     });
     child = worker;
     worker.on('exit', () => disconnected(worker));
